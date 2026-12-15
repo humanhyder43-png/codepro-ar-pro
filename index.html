@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة كود برو برو | CodePro AR Pro - 8 صفحات تعليمية</title>
+    
+    <!-- تحميل خطوط Cairo و Tajawal للغة العربية و Fira Code للأكواد -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- تحميل أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .code-block {
+            direction: ltr;
+            text-align: left;
+            font-family: 'Fira Code', monospace;
+            tab-size: 4;
+        }
+
+        .page-section {
+            display: none;
+            animation: pageFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تنسيق الطباعة الاحترافي للشهادة */
+        @media print {
+            body * { visibility: hidden; }
+            #printable-certificate, #printable-certificate * { visibility: visible; }
+            #printable-certificate {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: auto;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                border: 8px double #4f46e5 !important;
+                box-shadow: none !important;
+                padding: 40px !important;
+                z-index: 9999;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-indigo-600 selection:text-white">
+
+    <!-- حاوية الإشعارات المنبثقة (Toast) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- ===================================================================== -->
+    <!-- الشريط العلوي للتنقل (8 صفحات متكاملة)                                -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/85 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800 transition-colors no-print">
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-6">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- الشعار -->
+                <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25">
+                        <i data-lucide="code-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-heading font-black text-lg sm:text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-300">CodePro</span>
+                            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">PRO</span>
+                        </div>
+                        <span class="hidden xl:block text-[11px] text-slate-500 dark:text-slate-400 -mt-1">أكاديمية البرمجة الشاملة</span>
+                    </div>
+                </div>
+
+                <!-- روابط الصفحات الثماني لسطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-1 overflow-x-auto py-1">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-2.5 py-2 rounded-xl text-xs xl:text-sm font-bold transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="home" class="w-4 h-4"></i> الرئيسية
+                    </button>
+                    <button onclick="navigateTo('tracks')" data-nav="tracks" class="nav-btn px-2.5 py-2 rounded-xl text-xs xl:text-sm font-bold transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="map" class="w-4 h-4"></i> المسارات
+                    </button>
+                    <button onclick="navigateTo('languages')" data-nav="languages" class="nav-btn px-2.5 py-2 rounded-xl text-xs xl:text-sm font-bold transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="book-open" class="w-4 h-4"></i> اللغات والأمثلة
+                    </button>
+                    <button onclick="navigateTo('playground')" data-nav="playground" class="nav-btn px-2.5 py-2 rounded-xl text-xs xl:text-sm font-bold transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="terminal" class="w-4 h-4"></i> المحرر الحي
+                    </button>
+                    <button onclick="navigateTo('challenges')" data-nav="challenges" class="nav-btn px-2.5 py-2 rounded-xl text-xs xl:text-sm font-bold transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="swords" class="w-4 h-4"></i> التحديات
+                    </button>
+                    <button onclick="navigateTo('quizzes')" data-nav="quizzes" class="nav-btn px-2.5 py-2 rounded-xl text-xs xl:text-sm font-bold transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="help-circle" class="w-4 h-4"></i> الاختبارات
+                    </button>
+                    <button onclick="navigateTo('projects')" data-nav="projects" class="nav-btn px-2.5 py-2 rounded-xl text-xs xl:text-sm font-bold transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="folder-git-2" class="w-4 h-4"></i> المشاريع
+                    </button>
+                    <button onclick="navigateTo('profile')" data-nav="profile" class="nav-btn px-2.5 py-2 rounded-xl text-xs xl:text-sm font-bold transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="award" class="w-4 h-4"></i> ملفي والشهادة
+                    </button>
+                </nav>
+
+                <!-- شريط النقاط والسمة وزر الجوال -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <div onclick="navigateTo('profile')" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-indigo-500 transition-colors" title="نقاط الخبرة XP ونسبة الإنجاز">
+                        <span class="text-xs font-extrabold text-amber-500 flex items-center gap-1">
+                            <i data-lucide="zap" class="w-3.5 h-3.5 fill-amber-500"></i>
+                            <span id="nav-xp-text">0</span> XP
+                        </span>
+                        <span class="text-slate-300 dark:text-slate-700">|</span>
+                        <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400" id="nav-progress-text">0%</span>
+                    </div>
+
+                    <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-all" aria-label="تبديل السمة">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-indigo-600"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال للصفحات الثماني -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 grid grid-cols-2 gap-2">
+            <button onclick="navigateTo('home')" data-nav="home" class="mobile-nav-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2"><i data-lucide="home" class="w-4 h-4"></i> الرئيسية</button>
+            <button onclick="navigateTo('tracks')" data-nav="tracks" class="mobile-nav-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2"><i data-lucide="map" class="w-4 h-4"></i> المسارات التعليمية</button>
+            <button onclick="navigateTo('languages')" data-nav="languages" class="mobile-nav-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4"></i> اللغات والأمثلة</button>
+            <button onclick="navigateTo('playground')" data-nav="playground" class="mobile-nav-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2"><i data-lucide="terminal" class="w-4 h-4"></i> محرر الأكواد</button>
+            <button onclick="navigateTo('challenges')" data-nav="challenges" class="mobile-nav-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2"><i data-lucide="swords" class="w-4 h-4"></i> التحديات البرمجية</button>
+            <button onclick="navigateTo('quizzes')" data-nav="quizzes" class="mobile-nav-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4"></i> الاختبارات</button>
+            <button onclick="navigateTo('projects')" data-nav="projects" class="mobile-nav-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2"><i data-lucide="folder-git-2" class="w-4 h-4"></i> المشاريع العملية</button>
+            <button onclick="navigateTo('profile')" data-nav="profile" class="mobile-nav-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2"><i data-lucide="award" class="w-4 h-4"></i> ملفي والشهادة</button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- الحاوية الرئيسية للصفحات الثماني                                       -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 1: الرئيسية (HOME)                                         -->
+        <!-- ================================================================= -->
+        <section id="page-home" class="page-section active space-y-10">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-12 border border-indigo-500/25 shadow-2xl">
+                <div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                            <span>الإصدار المتكامل 8 صفحات • 7 لغات برمجية • محرر حي وتحديات آلية</span>
+                        </div>
+                        <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
+                            منصتك الشاملة لإتقان <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">البرمجة الحديثة</span> بالتطبيق العملي
+                        </h1>
+                        <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+                            تعلم البرمجة عبر 4 مسارات أكاديمية منظمة، وطبّق أكثر من 7 لغات برمجية في المحرر الحي، وحل التحديات البرمجية لكسب نقاط XP واستخراج شهادتك المعتمدة.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="navigateTo('tracks')" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-lg shadow-indigo-600/30 transition-all flex items-center gap-2">
+                                <span>استكشف المسارات التعليمية</span>
+                                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                            </button>
+                            <button onclick="navigateTo('playground')" class="px-5 py-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-800 text-white font-bold border border-slate-700 transition-all flex items-center gap-2">
+                                <i data-lucide="terminal" class="w-5 h-5 text-emerald-400"></i>
+                                <span>افتح محرر الأكواد</span>
+                            </button>
+                            <button onclick="navigateTo('challenges')" class="px-5 py-3.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-bold border border-amber-500/30 transition-all flex items-center gap-2">
+                                <i data-lucide="swords" class="w-5 h-5"></i>
+                                <span>التحديات البرمجية</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة تقدم الطالب الحية -->
+                    <div class="lg:col-span-5 bg-slate-900/85 backdrop-blur-md border border-slate-700/80 rounded-3xl p-6 shadow-xl space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-slate-950 font-black text-xl" id="home-avatar">هـ</div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-white" id="home-student-name">همام حيدر</h3>
+                                    <p class="text-xs text-slate-400" id="home-student-major">جامعة وارث الأنبياء - كلية علوم الحاسوب وتكنولوجيا المعلومات</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-400 text-xs font-extrabold">
+                                <i data-lucide="flame" class="w-4 h-4 fill-orange-500"></i>
+                                <span id="home-streak-days">3 أيام متتالية</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs sm:text-sm">
+                                <span class="text-slate-300 font-semibold">نسبة الإنجاز الشاملة</span>
+                                <span class="font-extrabold text-cyan-400" id="home-progress-percent">0%</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="home-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2 pt-1 text-center">
+                            <div class="p-2.5 rounded-2xl bg-slate-800/70 border border-slate-700/50">
+                                <div class="text-base sm:text-lg font-black text-amber-400" id="stat-xp">0</div>
+                                <div class="text-[11px] text-slate-400">نقاط XP</div>
+                            </div>
+                            <div class="p-2.5 rounded-2xl bg-slate-800/70 border border-slate-700/50">
+                                <div class="text-base sm:text-lg font-black text-white" id="stat-lessons">0/7</div>
+                                <div class="text-[11px] text-slate-400">اللغات</div>
+                            </div>
+                            <div class="p-2.5 rounded-2xl bg-slate-800/70 border border-slate-700/50">
+                                <div class="text-base sm:text-lg font-black text-emerald-400" id="stat-challenges">0/6</div>
+                                <div class="text-[11px] text-slate-400">التحديات</div>
+                            </div>
+                            <div class="p-2.5 rounded-2xl bg-slate-800/70 border border-slate-700/50">
+                                <div class="text-base sm:text-lg font-black text-cyan-400" id="stat-badges">0</div>
+                                <div class="text-[11px] text-slate-400">الشارات</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إحصائيات سريعة للمنصة -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div onclick="navigateTo('tracks')" class="cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-all flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0"><i data-lucide="map" class="w-6 h-6"></i></div>
+                    <div>
+                        <div class="text-2xl font-black">4 مسارات</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">خطط تعلم متدرجة</div>
+                    </div>
+                </div>
+                <div onclick="navigateTo('languages')" class="cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 transition-all flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center shrink-0"><i data-lucide="code" class="w-6 h-6"></i></div>
+                    <div>
+                        <div class="text-2xl font-black">7 لغات</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">شروحات وأمثلة حية</div>
+                    </div>
+                </div>
+                <div onclick="navigateTo('challenges')" class="cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 transition-all flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0"><i data-lucide="trophy" class="w-6 h-6"></i></div>
+                    <div>
+                        <div class="text-2xl font-black">6 تحديات</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">فحص آلي ونقاط XP</div>
+                    </div>
+                </div>
+                <div onclick="navigateTo('projects')" class="cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-all flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0"><i data-lucide="layers" class="w-6 h-6"></i></div>
+                    <div>
+                        <div class="text-2xl font-black">6 مشاريع</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">تطبيقات كاملة جاهزة</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الوصول السريع للغات السبع -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-heading text-xl sm:text-2xl font-extrabold">اللغات والتقنيات البرمجية المتاحة (7 لغات)</h2>
+                    <button onclick="navigateTo('languages')" class="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">عرض جميع الدروس ←</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3" id="home-lang-cards"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 2: المسارات التعليمية (TRACKS - 4 مسارات)                  -->
+        <!-- ================================================================= -->
+        <section id="page-tracks" class="page-section space-y-8">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+                <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold">خرائط التعلم المنهجية</span>
+                <h1 class="font-heading text-2xl sm:text-3xl font-black mt-2">المسارات التعليمية المتكاملة</h1>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">اختر مسارك المهني وتابع تقدمك خطوة بخطوة. كل خطوة تُكملها تمنحك +25 نقطة XP وتُحدّث ملفك التعريفي.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="tracks-container">
+                <!-- يتم التوليد ديناميكياً -->
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 3: اللغات والأمثلة (LANGUAGES - 7 لغات)                    -->
+        <!-- ================================================================= -->
+        <section id="page-languages" class="page-section space-y-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+                <div>
+                    <h1 class="font-heading text-2xl sm:text-3xl font-black">موسوعة اللغات البرمجية والأمثلة الحقيقية</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">7 لغات برمجية مع شرح المفاهيم، أكواد تطبيقية واقعية، شرح تفصيلي، وتشغيل فوري في المحرر.</p>
+                </div>
+                <button id="mark-lesson-complete-btn" onclick="toggleCurrentLessonComplete()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold flex items-center gap-2 shadow-sm transition-all w-fit">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>تحديد الدرس كمكتمل (+50 XP)</span>
+                </button>
+            </div>
+
+            <!-- تبويبات اللغات السبع -->
+            <div class="flex flex-wrap gap-2" id="language-tabs"></div>
+
+            <!-- محتوى الدرس المحدد -->
+            <div id="lesson-content-container" class="space-y-8"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 4: محرر الأكواد المباشر (PLAYGROUND)                       -->
+        <!-- ================================================================= -->
+        <section id="page-playground" class="page-section space-y-6">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                <div>
+                    <h1 class="font-heading text-2xl sm:text-3xl font-black flex items-center gap-2">
+                        <i data-lucide="terminal" class="w-7 h-7 text-indigo-500"></i>
+                        محرر الأكواد المباشر ومحاكي اللغات
+                    </h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">اكتب وشغّل HTML/CSS/JS مباشرة في المتصفح، أو اختبر أكواد Python و C++ و SQL و Java و PHP في المحاكي الذكي.</p>
+                </div>
+
+                <!-- اختيار بيئة التشغيل -->
+                <div class="flex flex-wrap items-center gap-1.5 bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <button onclick="switchEditorMode('web')" id="mode-btn-web" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all">HTML/CSS/JS</button>
+                    <button onclick="switchEditorMode('python')" id="mode-btn-python" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all">Python</button>
+                    <button onclick="switchEditorMode('cpp')" id="mode-btn-cpp" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all">C++</button>
+                    <button onclick="switchEditorMode('sql')" id="mode-btn-sql" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all">SQL</button>
+                    <button onclick="switchEditorMode('java')" id="mode-btn-java" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all">Java</button>
+                    <button onclick="switchEditorMode('php')" id="mode-btn-php" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all">PHP</button>
+                </div>
+            </div>
+
+            <!-- شريط أدوات المحرر -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 text-white px-4 py-3 rounded-2xl border border-slate-800">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <span id="editor-filename" class="mr-3 text-xs font-mono text-slate-400">index.html</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="loadPresetExample()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-300 border border-slate-700 flex items-center gap-1.5 transition-all">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> تحميل مثال جاهز
+                    </button>
+                    <button onclick="copyEditorCode()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 flex items-center gap-1.5 transition-all">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ الكود
+                    </button>
+                    <button onclick="runCode()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow-lg shadow-emerald-600/20 flex items-center gap-1.5 transition-all">
+                        <i data-lucide="play" class="w-3.5 h-3.5"></i> تشغيل الكود (Run)
+                    </button>
+                </div>
+            </div>
+
+            <!-- منطقة المحرر والنتيجة -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 min-h-[500px]">
+                <div class="flex flex-col rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-800 bg-slate-950 shadow-lg">
+                    <div class="bg-slate-900 px-4 py-2 text-xs text-slate-400 border-b border-slate-800 flex justify-between items-center">
+                        <span>محرر الشفرة المصدرية (Code Editor)</span>
+                        <span class="font-mono">UTF-8</span>
+                    </div>
+                    <textarea id="code-editor-textarea" spellcheck="false" class="code-block flex-grow w-full p-4 bg-slate-950 text-slate-100 text-sm leading-relaxed focus:outline-none resize-none min-h-[430px]"></textarea>
+                </div>
+
+                <div class="flex flex-col rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg">
+                    <div class="bg-slate-100 dark:bg-slate-800 px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+                        <span id="output-panel-title">نافذة المعاينة الحية</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px]">متصل وجاهز</span>
+                    </div>
+                    <iframe id="live-preview-frame" class="w-full flex-grow bg-white min-h-[430px]" sandbox="allow-scripts allow-modals"></iframe>
+                    <div id="console-output-box" class="hidden flex-grow p-5 bg-slate-950 text-emerald-400 font-mono text-sm overflow-auto code-block whitespace-pre-wrap min-h-[430px]"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 5: التحديات البرمجية (CHALLENGES - 6 تحديات وفحص آلي)      -->
+        <!-- ================================================================= -->
+        <section id="page-challenges" class="page-section space-y-8">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+                <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-bold">مختبر حل المشكلات (Problem Solving)</span>
+                <h1 class="font-heading text-2xl sm:text-3xl font-black mt-2">التحديات البرمجية التفاعلية (6 تحديات)</h1>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">اختر التحدي، اكتب الحل البرمجي في المحرر المخصص، واضغط على "اختبار الحل آلياً" للتحقق من صحة الكود وكسب نقاط XP.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- قائمة التحديات الستة -->
+                <div class="lg:col-span-5 space-y-3" id="challenges-list"></div>
+
+                <!-- مساحة حل التحدي المختار -->
+                <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-lg space-y-5" id="challenge-workspace">
+                    <!-- يتم التوليد ديناميكياً -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 6: الاختبارات التفاعلية (QUIZZES - 15 سؤالاً)              -->
+        <!-- ================================================================= -->
+        <section id="page-quizzes" class="page-section space-y-8">
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold">بنك الأسئلة الشامل (15 سؤالاً)</span>
+                    <h1 class="font-heading text-2xl sm:text-3xl font-black">الاختبارات التقييمية التفاعلية</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">اختبر معرفتك في اللغات السبع مع تصحيح فوري وشرح مفصل لكل إجابة.</p>
+                </div>
+
+                <!-- فلتر الاختبار -->
+                <div class="flex flex-wrap justify-center gap-2" id="quiz-filter-bar">
+                    <button onclick="startQuizCategory('ALL')" class="quiz-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">اختبار شامل (15 سؤال)</button>
+                    <button onclick="startQuizCategory('Web')" class="quiz-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">تطوير الويب (HTML/CSS/JS)</button>
+                    <button onclick="startQuizCategory('Backend')" class="quiz-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">البرمجة وقواعد البيانات (Python/C++/Java/PHP/SQL)</button>
+                </div>
+
+                <!-- بطاقة الاختبار -->
+                <div id="quiz-container" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl space-y-6">
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+                            <span id="quiz-question-counter">السؤال 1 من 15</span>
+                            <span id="quiz-category-badge" class="px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-500">HTML & CSS</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 7%"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h2 id="quiz-question-text" class="text-lg sm:text-xl font-bold leading-relaxed"></h2>
+                        <pre id="quiz-code-snippet" class="hidden code-block p-4 rounded-xl bg-slate-950 text-slate-200 text-xs sm:text-sm overflow-x-auto border border-slate-800"></pre>
+                    </div>
+
+                    <div id="quiz-options-list" class="space-y-3"></div>
+                    <div id="quiz-feedback-box" class="hidden p-4 rounded-2xl border text-sm leading-relaxed"></div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+                        <button onclick="resetQuiz()" class="text-xs font-bold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> إعادة الاختبار
+                        </button>
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" disabled class="px-6 py-2.5 rounded-xl bg-indigo-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-indigo-500 text-white text-sm font-bold transition-all flex items-center gap-2">
+                            <span>السؤال التالي</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة نتيجة الاختبار -->
+                <div id="quiz-result-card" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center shadow-xl space-y-6">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center">
+                        <i data-lucide="trophy" class="w-10 h-10"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h2 class="font-heading text-2xl font-black">أتممت الاختبار التقييمي بنجاح!</h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">تم حفظ أعلى درجة وكسب نقاط XP إضافية في ملفك التعريفي.</p>
+                    </div>
+                    <div class="text-4xl font-black text-indigo-600 dark:text-indigo-400" id="final-quiz-score">0 / 15</div>
+                    <p id="final-quiz-message" class="text-sm font-bold text-emerald-600 dark:text-emerald-400"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold">إعادة الاختبار</button>
+                        <button onclick="navigateTo('profile')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold">عرض الشهادة المعتمدة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 7: المشاريع العملية (PROJECTS - 6 مشاريع كاملة)           -->
+        <!-- ================================================================= -->
+        <section id="page-projects" class="page-section space-y-8">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold">بناء معرض الأعمال (Portfolio)</span>
+                <h1 class="font-heading text-2xl sm:text-3xl font-black mt-2">المشاريع التطبيقية الحقيقية (6 مشاريع متكاملة)</h1>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">مشاريع برمجية جاهزة للتشغيل والتعديل في المحرر الحي أو النسخ المباشر لتعزيز مهاراتك العملية.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 8: ملف الطالب والشهادة (PROFILE & CERTIFICATE)             -->
+        <!-- ================================================================= -->
+        <section id="page-profile" class="page-section space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6 no-print">
+                <div>
+                    <h1 class="font-heading text-2xl sm:text-3xl font-black flex items-center gap-2">
+                        <i data-lucide="award" class="w-7 h-7 text-indigo-500"></i>
+                        ملف الطالب الأكاديمي وشهادة الإتمام
+                    </h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">قم بتخصيص بياناتك الشخصية واطبع شهادتك المعتمدة بصيغة PDF.</p>
+                </div>
+                <button onclick="window.print()" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold flex items-center gap-2 shadow-lg shadow-indigo-600/25 w-fit">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>طباعة الشهادة / حفظ PDF</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- نموذج تعديل بيانات الطالب -->
+                <div class="lg:col-span-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-sm no-print">
+                    <h2 class="font-heading font-bold text-lg border-b border-slate-200 dark:border-slate-800 pb-3">تحديث بيانات الطالب</h2>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الاسم الكامل (يظهر في الشهادة)</label>
+                        <input type="text" id="input-student-name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm focus:border-indigo-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الجامعة / المؤسسة</label>
+                        <input type="text" id="input-student-uni" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm focus:border-indigo-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">التخصص الأكاديمي</label>
+                        <input type="text" id="input-student-major" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm focus:border-indigo-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">البريد الإلكتروني</label>
+                        <input type="email" id="input-student-email" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm focus:border-indigo-500 focus:outline-none" dir="ltr">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">نبذة وأهداف برمجية</label>
+                        <textarea id="input-student-bio" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm focus:border-indigo-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <button onclick="saveStudentProfile()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all shadow-md">
+                        حفظ التعديلات وتحديث الشهادة
+                    </button>
+                </div>
+
+                <!-- الشهادة الرسمية القابلة للطباعة + سجل الإنجازات -->
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- الشهادة القابلة للطباعة -->
+                    <div id="printable-certificate" class="rounded-3xl bg-white dark:bg-slate-900 border-4 border-double border-indigo-500/40 p-6 sm:p-10 shadow-2xl relative overflow-hidden space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-black text-xl">CP</div>
+                                <div>
+                                    <div class="font-heading font-black text-lg text-indigo-600 dark:text-indigo-400">أكاديمية كود برو التعليمية</div>
+                                    <div class="text-xs text-slate-500">CodePro AR Pro Academy • شهادة إنجاز وتفوق برمجي</div>
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-[11px] text-slate-400">رقم التحقق (Credential ID)</div>
+                                <div class="font-mono font-bold text-xs text-slate-700 dark:text-slate-300" id="cert-id">CP-AR-2026-9941</div>
+                            </div>
+                        </div>
+
+                        <div class="text-center space-y-3 py-4">
+                            <p class="text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider">تشهد إدارة منصة كود برو التعليمية بأن الطالب / المتدرب</p>
+                            <h2 class="font-heading text-2xl sm:text-4xl font-black text-slate-900 dark:text-white" id="cert-student-name">همام حيدر</h2>
+                            <p class="text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 font-bold" id="cert-student-uni">جامعة وارث الأنبياء - كلية علوم الحاسوب وتكنولوجيا المعلومات</p>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed pt-2" id="cert-student-bio">
+                                قد أتم بنجاح المتطلبات التطبيقية والاختبارات التقييمية في مسارات البرمجة الحديثة وتطوير التطبيقات.
+                            </p>
+                        </div>
+
+                        <!-- إحصائيات الشهادة -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                                <div class="text-[11px] text-slate-500">نسبة الإنجاز</div>
+                                <div class="text-xl font-black text-indigo-600 dark:text-indigo-400" id="cert-progress">0%</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                                <div class="text-[11px] text-slate-500">نقاط الخبرة</div>
+                                <div class="text-xl font-black text-amber-500" id="cert-xp">0 XP</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                                <div class="text-[11px] text-slate-500">أعلى درجة اختبار</div>
+                                <div class="text-xl font-black text-emerald-500" id="cert-quiz">0%</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                                <div class="text-[11px] text-slate-500">التصنيف</div>
+                                <div class="text-sm font-black text-cyan-600 dark:text-cyan-400 mt-1" id="cert-rank">مبتدئ طموح</div>
+                            </div>
+                        </div>
+
+                        <!-- الشارات والمهارات المكتسبة -->
+                        <div class="space-y-2">
+                            <div class="text-xs font-bold text-slate-500">اللغات والمهارات المنجزة:</div>
+                            <div class="flex flex-wrap gap-2" id="cert-badges-list"></div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+                            <div>تاريخ الإصدار: <span class="font-bold" id="cert-date"></span></div>
+                            <div class="font-bold text-indigo-600 dark:text-indigo-400">ختم الاعتماد الرقمي • CodePro AR Pro</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-6 mt-12 no-print">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <i data-lucide="code-2" class="w-5 h-5 text-indigo-500"></i>
+                <span class="font-bold text-slate-700 dark:text-slate-200">CodePro AR Pro</span>
+                <span>— منصة تعليم البرمجة العربية المتكاملة (8 صفحات تفاعلية).</span>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <button onclick="navigateTo('tracks')" class="hover:text-indigo-500">المسارات</button>
+                <button onclick="navigateTo('languages')" class="hover:text-indigo-500">اللغات السبع</button>
+                <button onclick="navigateTo('playground')" class="hover:text-indigo-500">المحرر</button>
+                <button onclick="navigateTo('challenges')" class="hover:text-indigo-500">التحديات</button>
+                <button onclick="navigateTo('profile')" class="hover:text-indigo-500">الشهادة</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- البرمجة والتفاعل الكامل للمنصة (JavaScript)                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // -------------------------------------------------------------------
+        // 1. قاعدة بيانات المسارات التعليمية الأربعة (Tracks)
+        // -------------------------------------------------------------------
+        const TRACKS_DATA = [
+            {
+                id: 'fullstack',
+                title: 'مسار تطوير الويب الشامل (Full-Stack Web)',
+                level: 'مبتدئ إلى محترف',
+                duration: '8 أسابيع',
+                icon: 'globe',
+                color: 'indigo',
+                description: 'ابدأ من تصميم الواجهات التفاعلية المتجاوبة وصولاً إلى برمجة الخوادم وقواعد البيانات.',
+                steps: [
+                    { id: 'fs1', title: 'بناء الهياكل الدلالية والتنسيق المتجاوب (HTML5 & CSS3)', langLink: 'htmlcss' },
+                    { id: 'fs2', title: 'إضافة التفاعل ومعالجة DOM والبيانات (JavaScript ES6+)', langLink: 'javascript' },
+                    { id: 'fs3', title: 'برمجة منطق الخادم والنماذج الآمنة (PHP 8)', langLink: 'php' },
+                    { id: 'fs4', title: 'ربط التطبيق بقاعدة بيانات علائقية (SQL)', langLink: 'sql' }
+                ]
+            },
+            {
+                id: 'algorithms',
+                title: 'مسار البرمجة وهياكل البيانات (Algorithms & OOP)',
+                level: 'متوسط',
+                duration: '6 أسابيع',
+                icon: 'cpu',
+                color: 'cyan',
+                description: 'أتقن أسس علوم الحاسوب، البرمجة الكائنية، وإدارة الذاكرة لبناء أنظمة عالية الأداء.',
+                steps: [
+                    { id: 'al1', title: 'أساسيات البرمجة الكائنية والتغليف في C++', langLink: 'cpp' },
+                    { id: 'al2', title: 'بناء التطبيقات المؤسسية الآمنة بلغة Java', langLink: 'java' },
+                    { id: 'al3', title: 'خوارزميات البحث والفرز وحل التحديات البرمجية', langLink: 'cpp' }
+                ]
+            },
+            {
+                id: 'datascience',
+                title: 'مسار علوم البيانات والذكاء الاصطناعي (Data & AI)',
+                level: 'مبتدئ إلى متقدم',
+                duration: '7 أسابيع',
+                icon: 'brain-circuit',
+                color: 'amber',
+                description: 'استخدم قوة لغة Python واستعلامات SQL لتحليل البيانات الضخمة واستخراج الرؤى الذكية.',
+                steps: [
+                    { id: 'ds1', title: 'هياكل البيانات والتحليل الإحصائي بلغة Python', langLink: 'python' },
+                    { id: 'ds2', title: 'استخراج وتصفية البيانات من قواعد البيانات عبر SQL', langLink: 'sql' },
+                    { id: 'ds3', title: 'بناء محرك تحليل الميزانية والتقارير الذكية', langLink: 'python' }
+                ]
+            },
+            {
+                id: 'databases',
+                title: 'مسار هندسة وإدارة قواعد البيانات (Database Engineering)',
+                level: 'متوسط إلى متقدم',
+                duration: '5 أسابيع',
+                icon: 'database',
+                color: 'emerald',
+                description: 'تصميم المخططات العلائقية، تحسين سرعة الاستعلامات، وربط قواعد البيانات بلغات الخادم.',
+                steps: [
+                    { id: 'db1', title: 'تصميم الجداول والمفاتيح الأساسية والأجنبية (DDL)', langLink: 'sql' },
+                    { id: 'db2', title: 'الاستعلامات المتقدمة والربط والتجميع (JOIN & GROUP BY)', langLink: 'sql' },
+                    { id: 'db3', title: 'تنفيذ عمليات CRUD آمنة عبر PHP PDO', langLink: 'php' }
+                ]
+            }
+        ];
+
+        // -------------------------------------------------------------------
+        // 2. قاعدة بيانات اللغات السبع مع الأمثلة الحقيقية (7 Languages)
+        // -------------------------------------------------------------------
+        const LANGUAGES_DATA = {
+            htmlcss: {
+                id: 'htmlcss',
+                name: 'HTML5 & CSS3',
+                shortName: 'HTML/CSS',
+                icon: 'layout',
+                color: 'orange',
+                tagline: 'هيكلة صفحات الويب وتصميم الواجهات العصرية المتجاوبة',
+                description: 'تُشكل HTML5 العمود الفقري لأي صفحة ويب عبر الوسوم الدلالية الحديثة، بينما توفر CSS3 أدوات التخطيط المرن (Flexbox & Grid) والتأثيرات البصرية المتقدمة.',
+                concepts: [
+                    { title: 'الوسوم الدلالية (Semantic Tags)', desc: 'استخدام <header> و <main> و <article> لتحسين محركات البحث وقابلية الوصول.' },
+                    { title: 'التخطيط الشبكي (CSS Grid & Flexbox)', desc: 'بناء شبكات بطاقات تتكيف تلقائياً مع الهواتف والأجهزة اللوحية والحواسيب.' },
+                    { title: 'المتغيرات والتأثيرات الحركية', desc: 'استخدام transition و transform لإضفاء حيوية احترافية على عناصر الواجهة.' }
+                ],
+                exampleTitle: 'مثال حقيقي: بطاقة اشتراك باقة سحابية تفاعلية',
+                editorMode: 'web',
+                rawCode: `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<style>
+  body { font-family: 'Tajawal', sans-serif; background: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 90vh; margin: 0; }
+  .plan-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid #4f46e5;
+    border-radius: 24px; width: 320px; padding: 28px; color: #f8fafc; box-shadow: 0 20px 30px rgba(79,70,229,0.2);
+  }
+  .tag { background: #4f46e5; color: white; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 99px; }
+  .price { font-size: 36px; font-weight: 900; color: #38bdf8; margin: 14px 0; }
+  ul { list-style: none; padding: 0; margin: 18px 0; space-y: 8px; font-size: 14px; color: #cbd5e1; }
+  li { padding: 6px 0; border-bottom: 1px solid #1e293b; }
+  button { width: 100%; padding: 12px; border-radius: 14px; border: none; background: #10b981; color: #022c22; font-weight: 800; font-size: 15px; cursor: pointer; font-family: inherit; }
+</style>
+</head>
+<body>
+  <div class="plan-card">
+    <span class="tag">الأكثر طلباً للمطورين</span>
+    <h2 style="margin: 12px 0 4px;">باقة السحابة الاحترافية</h2>
+    <div class="price">$29 <span style="font-size:14px; color:#94a3b8;">/ شهرياً</span></div>
+    <ul>
+      <li>✓ خوادم NVMe فائقة السرعة</li>
+      <li>✓ شهادة أمان SSL مجانية تلقائية</li>
+      <li>✓ نسخ احتياطي يومي لقواعد البيانات</li>
+    </ul>
+    <button onclick="this.innerText='تم تفعيل الباقة بنجاح ✓'">اشترك الآن</button>
+  </div>
+</body>
+</html>`,
+                lineExplanations: [
+                    { line: 'dir="rtl" lang="ar"', text: 'ضبط اتجاه المستند من اليمين لليسار ليتوافق مع اللغة العربية.' },
+                    { line: 'linear-gradient(145deg, #1e293b, #0f172a)', text: 'تدرج لوني عصري يمنح البطاقة عمقاً بصرياً.' }
+                ],
+                outputPreview: 'بطاقة تسعير عصرية بتدرج داكن وإطار بنفسجي مع قائمة مزايا وزر تفاعلي.'
+            },
+            javascript: {
+                id: 'javascript',
+                name: 'JavaScript',
+                shortName: 'JS',
+                icon: 'zap',
+                color: 'yellow',
+                tagline: 'برمجة التفاعل الحي، معالجة البيانات، والتحقق الفوري',
+                description: 'تُعد JavaScript لغة الويب الديناميكية الأولى، وتسمح بالتلاعب بعناصر الصفحة (DOM)، معالجة المصفوفات والكائنات، وإجراء الحسابات الفورية.',
+                concepts: [
+                    { title: 'معالجة المصفوفات (map, filter, reduce)', desc: 'تحويل البيانات وحساب المجاميع وتصفية القوائم بأسطر برمجية نظيفة.' },
+                    { title: 'إدارة الأحداث (Event Listeners)', desc: 'التفاعل الفوري مع نقرات المستخدم وإدخالات النماذج.' },
+                    { title: 'التحديث الديناميكي للواجهة', desc: 'تغيير محتوى الصفحة لحظياً دون الحاجة لإعادة تحميل المتصفح.' }
+                ],
+                exampleTitle: 'مثال حقيقي: حاسبة القروض والأقساط الشهرية الفورية',
+                editorMode: 'web',
+                rawCode: `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<style>
+  body { font-family: 'Tajawal', sans-serif; background: #0f172a; color: white; padding: 24px; }
+  .card { max-width: 400px; margin: auto; background: #1e293b; padding: 24px; border-radius: 20px; border: 1px solid #334155; }
+  label { display: block; font-size: 13px; color: #94a3b8; margin: 10px 0 4px; }
+  input { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: white; font-family: inherit; }
+  .res { margin-top: 18px; padding: 14px; border-radius: 12px; background: #0f172a; border: 1px solid #38bdf8; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h3 style="margin-top:0; color:#eab308;">💰 حاسبة التمويل والأقساط</h3>
+    <label>مبلغ التمويل ($):</label>
+    <input type="number" id="amount" value="6000" oninput="calc()">
+    <label>عدد الأشهر:</label>
+    <input type="number" id="months" value="12" oninput="calc()">
+    <div class="res">
+      <div style="font-size:12px; color:#94a3b8;">القسط الشهري (بفائدة 5%):</div>
+      <div id="monthly" style="font-size:24px; font-weight:900; color:#38bdf8; margin-top:4px;">0$</div>
+    </div>
+  </div>
+  <script>
+    function calc() {
+      const amt = parseFloat(document.getElementById('amount').value) || 0;
+      const m = parseInt(document.getElementById('months').value) || 1;
+      const total = amt * 1.05;
+      document.getElementById('monthly').innerText = (total / m).toFixed(2) + ' $';
+    }
+    calc();
+  <\/script>
+</body>
+</html>`,
+                lineExplanations: [
+                    { line: 'oninput="calc()"', text: 'استدعاء دالة الحساب تلقائياً بمجرد تغيير أي رقم داخل حقول الإدخال.' },
+                    { line: '(total / m).toFixed(2)', text: 'قسمة المبلغ الإجمالي على عدد الأشهر وتقريب الناتج إلى منزلتين عشريتين.' }
+                ],
+                outputPreview: 'حاسبة تفاعلية تحسب القسط الشهري تلقائياً بمجرد تغيير المبلغ أو عدد الأشهر.'
+            },
+            python: {
+                id: 'python',
+                name: 'Python',
+                shortName: 'Python',
+                icon: 'terminal',
+                color: 'blue',
+                tagline: 'اللغة الأولى لتحليل البيانات والذكاء الاصطناعي والأتمتة',
+                description: 'تتميز Python ببساطة صياغتها وقوة مكتباتها، مما يجعلها الخيار المثالي لمعالجة البيانات، الخوارزميات، وتطوير تطبيقات الذكاء الاصطناعي.',
+                concepts: [
+                    { title: 'القواميس والقوائم المتداخلة', desc: 'تمثيل السجلات المعقدة ومعالجتها عبر List Comprehensions.' },
+                    { title: 'الدوال التحليلية المدمجة', desc: 'استخدام sum() و max() و min() و len() لاستخراج الإحصائيات بسرعة.' },
+                    { title: 'تنسيق النصوص المتقدم (f-strings)', desc: 'بناء تقارير نصية واضحة ومقروءة بسهولة تامة.' }
+                ],
+                exampleTitle: 'مثال حقيقي: نظام تحليل مبيعات الفروع واكتشاف الفرع الأعلى أداءً',
+                editorMode: 'python',
+                rawCode: `# تحليل مبيعات الفروع - لغة Python
+branches = [
+    {"city": "بغداد", "sales": [12500, 14200, 15800]},
+    {"city": "البصرة", "sales": [11000, 13500, 14900]},
+    {"city": "أربيل", "sales": [13200, 15100, 16400]}
+]
+
+print("=== تقرير المبيعات الربعي للفروع ===")
+best_branch = None
+highest_total = 0
+
+for b in branches:
+    total = sum(b["sales"])
+    avg = total / len(b["sales"])
+    print(f"فرع {b['city']}: الإجمالي = {total:,}$ | المتوسط الشهري = {avg:,.2f}$")
+    if total > highest_total:
+        highest_total = total
+        best_branch = b["city"]
+
+print("-" * 45)
+print(f"🏆 الفرع الأعلى مبيعاً: {best_branch} بإجمالي {highest_total:,}$")`,
+                lineExplanations: [
+                    { line: 'total = sum(b["sales"])', text: 'جمع مبيعات الأشهر الثلاثة لكل فرع في خطوة واحدة.' },
+                    { line: '{total:,}$', text: 'تنسيق الرقم بإضافة فواصل الآلاف لسهولة قراءة المبالغ المالية.' }
+                ],
+                outputPreview: `=== تقرير المبيعات الربعي للفروع ===
+فرع بغداد: الإجمالي = 42,500$ | المتوسط الشهري = 14,166.67$
+فرع البصرة: الإجمالي = 39,400$ | المتوسط الشهري = 13,133.33$
+فرع أربيل: الإجمالي = 44,700$ | المتوسط الشهري = 14,900.00$
+---------------------------------------------
+🏆 الفرع الأعلى مبيعاً: أربيل بإجمالي 44,700$`
+            },
+            cpp: {
+                id: 'cpp',
+                name: 'C++',
+                shortName: 'C++',
+                icon: 'cpu',
+                color: 'indigo',
+                tagline: 'الأداء الفائق والبرمجة الكائنية وهياكل البيانات',
+                description: 'تُعد C++ حجر الأساس في بناء أنظمة التشغيل، محركات الألعاب، والتطبيقات التي تتطلب سرعة تنفيذ قصوى وتحكماً مباشراً بالذاكرة.',
+                concepts: [
+                    { title: 'البرمجة الكائنية (OOP)', desc: 'تصميم الأصناف (Classes) وتطبيق التغليف والوراثة.' },
+                    { title: 'مكتبة القوالب القياسية (STL)', desc: 'استخدام المتجهات (vector) والخوارزميات الجاهزة للفرز والبحث.' },
+                    { title: 'إدارة المراجع والمؤشرات', desc: 'تمرير البيانات بكفاءة عالية دون نسخ غير ضروري في الذاكرة.' }
+                ],
+                exampleTitle: 'مثال حقيقي: إدارة رواتب الموظفين باستخدام الأصناف والمتجهات (STL)',
+                editorMode: 'cpp',
+                rawCode: `#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+class Employee {
+public:
+    string name;
+    double baseSalary;
+    double bonus;
+
+    Employee(string n, double s, double b) : name(n), baseSalary(s), bonus(b) {}
+
+    double netSalary() const {
+        return baseSalary + bonus;
+    }
+};
+
+int main() {
+    vector<Employee> staff = {
+        Employee("علي حسن", 1200, 250),
+        Employee("نور الهدى", 1500, 300),
+        Employee("زيد طارق", 1100, 150)
+    };
+
+    double totalPayroll = 0;
+    for (const auto& emp : staff) {
+        cout << "الموظف: " << emp.name << " | صافي الراتب: " << emp.netSalary() << "$" << endl;
+        totalPayroll += emp.netSalary();
+    }
+    cout << "إجمالي الرواتب الشهرية: " << totalPayroll << "$" << endl;
+    return 0;
+}`,
+                lineExplanations: [
+                    { line: 'vector<Employee> staff', text: 'مصفوفة ديناميكية من كائنات الموظفين تتوسع تلقائياً.' },
+                    { line: 'for (const auto& emp : staff)', text: 'حلقة تكرار حديثة تقرأ بيانات كل موظف بالمرجع الثابت لتسريع الأداء.' }
+                ],
+                outputPreview: `الموظف: علي حسن | صافي الراتب: 1450$
+الموظف: نور الهدى | صافي الراتب: 1800$
+الموظف: زيد طارق | صافي الراتب: 1250$
+إجمالي الرواتب الشهرية: 4500$`
+            },
+            sql: {
+                id: 'sql',
+                name: 'SQL',
+                shortName: 'SQL',
+                icon: 'database',
+                color: 'emerald',
+                tagline: 'تصميم قواعد البيانات العلائقية واستخراج التقارير الذكية',
+                description: 'تسمح لغة SQL بإدارة قواعد البيانات الضخمة، ربط الجداول المتعددة، وتجميع البيانات الإحصائية لدعم اتخاذ القرار في الشركات.',
+                concepts: [
+                    { title: 'الربط العلائقي (JOIN)', desc: 'دمج البيانات من جداول متعددة عبر المفاتيح الأساسية والأجنبية.' },
+                    { title: 'دوال التجميع (SUM, COUNT, AVG)', desc: 'حساب المؤشرات الرقمية لكل مجموعة بيانات.' },
+                    { title: 'التصفية المتقدمة (WHERE & HAVING)', desc: 'استبعاد السجلات غير المطابقة قبل وبعد عملية التجميع.' }
+                ],
+                exampleTitle: 'مثال حقيقي: استعلام تحليل أداء الدورات التدريبية والإيرادات',
+                editorMode: 'sql',
+                rawCode: `-- استعلام تحليل إيرادات الدورات التدريبية
+SELECT 
+    c.course_title AS "اسم الدورة",
+    COUNT(e.student_id) AS "عدد المسجلين",
+    c.price AS "سعر الدورة ($)",
+    COUNT(e.student_id) * c.price AS "إجمالي الإيرادات ($)"
+FROM Courses c
+INNER JOIN Enrollments e ON c.course_id = e.course_id
+WHERE e.status = 'Active'
+GROUP BY c.course_id, c.course_title, c.price
+HAVING COUNT(e.student_id) >= 10
+ORDER BY "إجمالي الإيرادات ($)" DESC;`,
+                lineExplanations: [
+                    { line: 'INNER JOIN Enrollments e ON c.course_id = e.course_id', text: 'ربط جدول الدورات بجدول تسجيلات الطلاب.' },
+                    { line: 'HAVING COUNT(e.student_id) >= 10', text: 'عرض الدورات التي تضم 10 طلاب نشطين فأكثر فقط.' }
+                ],
+                outputPreview: `| اسم الدورة              | عدد المسجلين | سعر الدورة ($) | إجمالي الإيرادات ($) |
+|-------------------------|--------------|----------------|----------------------|
+| تطوير الويب الشامل      | 45           | 120.00         | 5,400.00             |
+| تحليل البيانات بـ Python | 32           | 100.00         | 3,200.00             |`
+            },
+            java: {
+                id: 'java',
+                name: 'Java',
+                shortName: 'Java',
+                icon: 'coffee',
+                color: 'rose',
+                tagline: 'بناء الأنظمة المؤسسية الكبرى وتطبيقات الأندرويد',
+                description: 'تتميز Java بمبدأ "اكتب الكود مرة واحدة وشغّله في أي مكان" (JVM)، وتُستخدم بكثافة في الأنظمة المصرفية، الخوادم المؤسسية، وتطبيقات الهواتف.',
+                concepts: [
+                    { title: 'البرمجة الكائنية الصارمة', desc: 'تنظيم الكود داخل أصناف وحزم (Packages) مع فحص الأنواع وقت الترجمة.' },
+                    { title: 'الواجهات والوراثة (Interfaces)', desc: 'تحقيق تعدد الأشكال (Polymorphism) لبناء أنظمة قابلة للتوسع.' },
+                    { title: 'مجموعات البيانات (Collections API)', desc: 'استخدام ArrayList و HashMap لإدارة البيانات بكفاءة.' }
+                ],
+                exampleTitle: 'مثال حقيقي: نظام معالجة المدفوعات الإلكترونية بلغة Java',
+                editorMode: 'java',
+                rawCode: `import java.util.ArrayList;
+
+class Transaction {
+    String id;
+    double amount;
+
+    Transaction(String id, double amount) {
+        this.id = id;
+        this.amount = amount;
+    }
+}
+
+public class PaymentProcessor {
+    public static void main(String[] args) {
+        ArrayList<Transaction> list = new ArrayList<>();
+        list.add(new Transaction("TXN-101", 250.0));
+        list.add(new Transaction("TXN-102", 480.5));
+        list.add(new Transaction("TXN-103", 120.0));
+
+        double sum = 0;
+        for (Transaction t : list) {
+            System.out.println("معاملة رقم: " + t.id + " | المبلغ: " + t.amount + "$");
+            sum += t.amount;
+        }
+        System.out.println("إجمالي المدفوعات المعالجة: " + sum + "$");
+    }
+}`,
+                lineExplanations: [
+                    { line: 'ArrayList<Transaction> list = new ArrayList<>();', text: 'إنشاء قائمة ديناميكية لتخزين كائنات المعاملات المالية.' },
+                    { line: 'public static void main(String[] args)', text: 'نقطة الانطلاق الرئيسية لتنفيذ أي برنامج بلغة Java.' }
+                ],
+                outputPreview: `معاملة رقم: TXN-101 | المبلغ: 250.0$
+معاملة رقم: TXN-102 | المبلغ: 480.5$
+معاملة رقم: TXN-103 | المبلغ: 120.0$
+إجمالي المدفوعات المعالجة: 850.5$`
+            },
+            php: {
+                id: 'php',
+                name: 'PHP 8',
+                shortName: 'PHP',
+                icon: 'server',
+                color: 'violet',
+                tagline: 'تطوير تطبيقات الخادم الديناميكية وواجهات برمجة التطبيقات',
+                description: 'تُشغّل PHP أكثر من 75% من مواقع الويب عالمياً، وتتميز بسهولة التعامل مع النماذج، الجلسات، وقواعد البيانات لبناء مواقع ديناميكية متكاملة.',
+                concepts: [
+                    { title: 'المصفوفات الترابطية (Associative Arrays)', desc: 'تنظيم البيانات بصيغة مفتاح وقيمة وتحويلها بسهولة إلى JSON.' },
+                    { title: 'حماية البيانات وتنقيتها (Sanitization)', desc: 'استخدام htmlspecialchars و filter_var لحماية الموقع من الثغرات.' },
+                    { title: 'بناء واجهات API', desc: 'إرجاع استجابات JSON مهيكلة للتطبيقات الأمامية.' }
+                ],
+                exampleTitle: 'مثال حقيقي: معالج تسجيل الطلاب وتوليد استجابة JSON في PHP',
+                editorMode: 'php',
+                rawCode: `<?php
+// معالج بيانات التسجيل وتوليد تقرير الطلاب - PHP 8
+$students = [
+    ["id" => 101, "name" => "مريم عادل", "track" => "تطوير الويب", "paid" => true],
+    ["id" => 102, "name" => "حسين كريم", "track" => "علوم البيانات", "paid" => true],
+    ["id" => 103, "name" => "رنا سالم", "track" => "قواعد البيانات", "paid" => false]
+];
+
+echo "=== قائمة الطلاب المسجلين في المنصة ===\\n";
+$activeCount = 0;
+
+foreach ($students as $st) {
+    $status = $st["paid"] ? "مؤكد ✓" : "بانتظار الدفع ⏳";
+    if ($st["paid"]) $activeCount++;
+    echo "رقم #{$st['id']} | {$st['name']} ({$st['track']}) -> الحالة: {$status}\\n";
+}
+
+echo "إجمالي الاشتراكات المؤكدة: {$activeCount} من " . count($students);
+?>`,
+                lineExplanations: [
+                    { line: '$status = $st["paid"] ? "مؤكد ✓" : "بانتظار الدفع ⏳";', text: 'استخدام المعامل الثلاثي (Ternary Operator) لتحديد حالة الدفع باختصار.' },
+                    { line: 'foreach ($students as $st)', text: 'المرور على جميع عناصر المصفوفة الترابطية للطلاب.' }
+                ],
+                outputPreview: `=== قائمة الطلاب المسجلين في المنصة ===
+رقم #101 | مريم عادل (تطوير الويب) -> الحالة: مؤكد ✓
+رقم #102 | حسين كريم (علوم البيانات) -> الحالة: مؤكد ✓
+رقم #103 | رنا سالم (قواعد البيانات) -> الحالة: بانتظار الدفع ⏳
+إجمالي الاشتراكات المؤكدة: 2 من 3`
+            }
+        };
+
+        // -------------------------------------------------------------------
+        // 3. قاعدة بيانات التحديات البرمجية الستة (6 Challenges + Auto Grader)
+        // -------------------------------------------------------------------
+        const CHALLENGES_DATA = [
+            {
+                id: 'ch1',
+                title: 'تحدي 1: دالة حساب ضريبة القيمة المضافة',
+                difficulty: 'مبتدئ',
+                lang: 'JavaScript',
+                xp: 60,
+                description: 'اكتب دالة باسم calculateTax(price) تستقبل سعر المنتج وتعيد السعر الإجمالي بعد إضافة ضريبة 15% (أي price * 1.15).',
+                starterCode: `function calculateTax(price) {\n  // اكتب الكود هنا لإرجاع السعر مع الضريبة 15%\n  return 0;\n}`,
+                hint: 'اضرب المتغير price في 1.15 وأعد الناتج باستخدام return.',
+                validate: (code) => {
+                    try {
+                        const fn = new Function(code + '; return calculateTax(100);');
+                        const res = fn();
+                        return Math.abs(res - 115) < 0.01;
+                    } catch (e) { return false; }
+                }
+            },
+            {
+                id: 'ch2',
+                title: 'تحدي 2: عكس النصوص (Palindrome Check)',
+                difficulty: 'مبتدئ',
+                lang: 'JavaScript',
+                xp: 70,
+                description: 'اكتب دالة باسم reverseWord(word) تستقبل نصاً وتعيده معكوساً (مثال: "code" تصبح "edoc").',
+                starterCode: `function reverseWord(word) {\n  // حول النص لمصفوفة، اعكسها، ثم اجمعها\n  return "";\n}`,
+                hint: 'استخدم word.split("").reverse().join("")',
+                validate: (code) => {
+                    try {
+                        const fn = new Function(code + '; return reverseWord("CodePro");');
+                        return fn() === 'orPedoC';
+                    } catch (e) { return false; }
+                }
+            },
+            {
+                id: 'ch3',
+                title: 'تحدي 3: تصفية الأرقام الزوجية فقط',
+                difficulty: 'متوسط',
+                lang: 'Python',
+                xp: 90,
+                description: 'أكمل كود Python لتصفية القائمة numbers واستخراج الأرقام الزوجية فقط داخل قائمة even_numbers.',
+                starterCode: `numbers = [11, 24, 37, 42, 55, 68]\n# استخدم حلقة أو list comprehension لاستخراج الأرقام الزوجية\neven_numbers = []`,
+                hint: 'الرقم الزوجي يحقق الشرط n % 2 == 0',
+                validate: (code) => {
+                    return code.includes('% 2 == 0') && (code.includes('for') || code.includes('filter')) && code.includes('even_numbers');
+                }
+            },
+            {
+                id: 'ch4',
+                title: 'تحدي 4: استعلام استخراج كبار العملاء',
+                difficulty: 'متوسط',
+                lang: 'SQL',
+                xp: 100,
+                description: 'اكتب استعلام SQL يختار جميع الأعمدة من جدول Orders حيث تكون قيمة المبلغ total أكبر من 500.',
+                starterCode: `-- اكتب استعلام SQL هنا\nSELECT * FROM Orders\n`,
+                hint: 'أضف شرط WHERE total > 500;',
+                validate: (code) => {
+                    const clean = code.toLowerCase().replace(/\s+/g, ' ');
+                    return clean.includes('select') && clean.includes('from orders') && clean.includes('where') && clean.includes('total > 500');
+                }
+            },
+            {
+                id: 'ch5',
+                title: 'تحدي 5: إيجاد أكبر عنصر في المصفوفة',
+                difficulty: 'متقدم',
+                lang: 'JavaScript',
+                xp: 120,
+                description: 'اكتب دالة findMax(arr) تستقبل مصفوفة أرقام وتعيد أكبر رقم بداخلها دون استخدام Math.max مباشرة إذا أردت، أو بأي طريقة صحيحة.',
+                starterCode: `function findMax(arr) {\n  // أعد أكبر رقم في المصفوفة arr\n  \n}`,
+                hint: 'يمكنك استخدام Math.max(...arr) أو المرور بحلقة for ومقارنة العناصر.',
+                validate: (code) => {
+                    try {
+                        const fn = new Function(code + '; return findMax([14, 89, 32, 105, 47]);');
+                        return fn() === 105;
+                    } catch (e) { return false; }
+                }
+            },
+            {
+                id: 'ch6',
+                title: 'تحدي 6: حماية الرصيد في الصنف (Encapsulation)',
+                difficulty: 'متقدم',
+                lang: 'C++',
+                xp: 140,
+                description: 'في كود C++ التالي، اجعل متغير balance في القسم الخاص private وأنشئ دالة getBalance() في القسم العام public لإرجاع قيمته.',
+                starterCode: `#include <iostream>\nusing namespace std;\n\nclass Wallet {\n  // اجعل balance خاصاً وأضف getBalance() في public\n  double balance = 250.0;\n};`,
+                hint: 'اكتب private: قبل double balance و public: قبل double getBalance() { return balance; }',
+                validate: (code) => {
+                    return code.includes('private:') && code.includes('public:') && code.includes('getBalance') && code.includes('return balance');
+                }
+            }
+        ];
+
+        // -------------------------------------------------------------------
+        // 4. بنك الاختبارات التفاعلية (15 سؤالاً شاملاً)
+        // -------------------------------------------------------------------
+        const QUIZ_BANK = [
+            { group: 'Web', category: 'HTML5', question: 'أي وسم HTML5 يُستخدم لتحديد المحتوى الرئيسي الفريد في الصفحة؟', code: '', options: ['<main>', '<section>', '<aside>', '<div>'], correct: 0, explanation: 'الوسم <main> مخصص للمحتوى الأساسي للصفحة ولا يُكرر.' },
+            { group: 'Web', category: 'CSS3', question: 'ما الخاصية المستخدمة لتوزيع العناصر في شبكة ذات أعمدة وصفوف؟', code: 'display: ______;\ngrid-template-columns: repeat(3, 1fr);', options: ['flex', 'grid', 'inline-block', 'table'], correct: 1, explanation: 'خاصية display: grid تفعّل نظام CSS Grid لتوزيع العناصر في صفوف وأعمدة.' },
+            { group: 'Web', category: 'JavaScript', question: 'ما ناتج تنفيذ: [2, 4, 6].map(x => x * 2)؟', code: '', options: ['[2, 4, 6]', '[4, 8, 12]', '12', '[4, 6, 8]'], correct: 1, explanation: 'دالة map تنشئ مصفوفة جديدة بعد مضاعفة كل عنصر.' },
+            { group: 'Web', category: 'JavaScript', question: 'أي طريقة تُستخدم لتحويل نص JSON إلى كائن JavaScript؟', code: 'const obj = JSON.______(\'{"id":1}\');', options: ['stringify', 'parse', 'toObject', 'decode'], correct: 1, explanation: 'JSON.parse() تحول النص بصيغة JSON إلى كائن برمجي.' },
+            { group: 'Web', category: 'CSS3', question: 'كيف نجعل الزوايا دائرية بالكامل (شكل كبسولة أو دائرة)؟', code: '', options: ['border-radius: 9999px;', 'border-style: round;', 'corner-radius: 100%;', 'box-shape: circle;'], correct: 0, explanation: 'استخدام border-radius بقيمة كبيرة مثل 9999px يجعل الحواف دائرية بالكامل.' },
+            { group: 'Backend', category: 'Python', question: 'ما هو ناتج الكود التالي في Python؟', code: 'nums = [10, 20, 30, 40]\nprint(nums[-1])', options: ['10', '40', '30', 'خطأ برمجي'], correct: 1, explanation: 'الفهرس السالب -1 في بايثون يشير دائماً إلى العنصر الأخير في القائمة.' },
+            { group: 'Backend', category: 'Python', question: 'أي كلمة مفتاحية تُستخدم لتعريف دالة في لغة Python؟', code: '', options: ['function', 'func', 'def', 'define'], correct: 2, explanation: 'تُعرّف الدوال في بايثون باستخدام الكلمة المفتاحية def.' },
+            { group: 'Backend', category: 'C++', question: 'أي مكتبة في C++ توفر الحاوية الديناميكية vector؟', code: '#include <______>', options: ['iostream', 'vector', 'string', 'cmath'], correct: 1, explanation: 'تُستدعى حاوية المصفوفات الديناميكية عبر #include <vector>.' },
+            { group: 'Backend', category: 'C++', question: 'ما فائدة الكلمة المفتاحية const عند تمرير معامل بالمرجع؟', code: 'void print(const string& name)', options: ['تسريع النسخ', 'منع الدالة من تعديل قيمة المتغير الأصلي', 'حذف المتغير بعد الطباعة', 'تحويل النص لأرقام'], correct: 1, explanation: 'const& يجمع بين سرعة التمرير بالمرجع وحماية البيانات من التعديل.' },
+            { group: 'Backend', category: 'SQL', question: 'أي جملة SQL تُستخدم لترتيب النتائج من الأكبر إلى الأصغر؟', code: 'SELECT * FROM Sales ORDER BY amount ______;', options: ['ASC', 'DESC', 'TOP', 'MAX'], correct: 1, explanation: 'الكلمة DESC (Descending) ترتب النتائج تنازلياً من الأكبر للأصغر.' },
+            { group: 'Backend', category: 'SQL', question: 'ما وظيفة المفتاح الأساسي (PRIMARY KEY) في الجدول؟', code: '', options: ['تشفير الجدول', 'ضمان عدم تكرار السجل وعدم تركه فارغاً NULL', 'حذف الصفوف القديمة', 'ربط الصفحة بملف CSS'], correct: 1, explanation: 'المفتاح الأساسي يُعرّف كل صف بشكل فريد ولا يقبل التكرار أو القيم الفارغة.' },
+            { group: 'Backend', category: 'Java', question: 'ما هو نوع البيانات المناسب لتخزين الأرقام العشرية بدقة عالية في Java؟', code: '', options: ['int', 'boolean', 'double', 'char'], correct: 2, explanation: 'النوع double يخزن الأرقام العشرية ذات الفاصلة العائمة بدقة مزدوجة.' },
+            { group: 'Backend', category: 'Java', question: 'أي كلمة مفتاحية تُستخدم لإنشاء كائن جديد من صنف في Java؟', code: 'Student s = ______ Student();', options: ['create', 'new', 'make', 'class'], correct: 1, explanation: 'الكلمة المفتاحية new تحجز مساحة في الذاكرة وتنشئ الكائن.' },
+            { group: 'Backend', category: 'PHP', question: 'بأي رمز تبدأ أسماء المتغيرات في لغة PHP؟', code: '', options: ['@', '#', '$', '&'], correct: 2, explanation: 'جميع المتغيرات في لغة PHP تبدأ بعلامة الدولار $.' },
+            { group: 'Backend', category: 'PHP', question: 'أي دالة في PHP تُستخدم لطباعة النصوص والمخرجات للمتصفح؟', code: '', options: ['echo', 'console.log', 'System.out', 'printf_web'], correct: 0, explanation: 'تُستخدم echo أو print لإخراج النصوص في PHP.' }
+        ];
+
+        // -------------------------------------------------------------------
+        // 5. المشاريع العملية الحقيقية الستة (6 Complete Projects)
+        // -------------------------------------------------------------------
+        const PROJECTS_DATA = [
+            {
+                title: '1. تطبيق إدارة المهام اليومية (To-Do App)',
+                techs: ['HTML5', 'CSS3', 'JavaScript'],
+                level: 'مبتدئ',
+                mode: 'web',
+                description: 'تطبيق تفاعلي لإضافة المهام اليومية، تعليمها كمكتملة، وحذفها مع عداد للمهام المتبقية.',
+                code: `<!DOCTYPE html><html lang="ar" dir="rtl"><head><style>body{font-family:'Tajawal',sans-serif;background:#0f172a;color:#fff;padding:24px}.box{max-width:420px;margin:auto;background:#1e293b;padding:22px;border-radius:20px}input{width:70%;padding:10px;border-radius:10px;border:none;background:#0f172a;color:#fff;font-family:inherit}button{padding:10px 14px;border-radius:10px;border:none;background:#6366f1;color:#fff;font-weight:bold;cursor:pointer}li{display:flex;justify-content:space-between;background:#0f172a;padding:10px 14px;border-radius:10px;margin-top:8px}</style></head><body><div class="box"><h3 style="margin-top:0">✅ قائمة مهام المبرمج</h3><div style="display:flex;gap:8px"><input id="inp" placeholder="أضف مهمة جديدة..."><button onclick="add()">إضافة</button></div><ul id="list" style="list-style:none;padding:0"></ul></div><script>function add(){const v=document.getElementById('inp').value.trim();if(!v)return;const li=document.createElement('li');li.innerHTML=\`<span>\${v}</span><button style="background:#ef4444;padding:4px 10px" onclick="this.parentElement.remove()">حذف</button>\`;document.getElementById('list').appendChild(li);document.getElementById('inp').value='';}<\/script></body></html>`
+            },
+            {
+                title: '2. آلة حاسبة علمية تفاعلية (Scientific Calc)',
+                techs: ['HTML5', 'CSS Grid', 'JavaScript'],
+                level: 'متوسط',
+                mode: 'web',
+                description: 'آلة حاسبة بتصميم زجاجي عصري تدعم العمليات الحسابية الأساسية والجذور والأسس.',
+                code: `<!DOCTYPE html><html lang="ar" dir="rtl"><head><style>body{font-family:sans-serif;background:#0f172a;display:flex;justify-content:center;padding:24px}.calc{background:#1e293b;padding:20px;border-radius:22px;width:280px}#disp{width:100%;box-sizing:border-box;padding:14px;font-size:22px;text-align:left;direction:ltr;background:#0f172a;color:#38bdf8;border:none;border-radius:12px;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}button{padding:14px;font-size:16px;font-weight:bold;border:none;border-radius:12px;background:#334155;color:#fff;cursor:pointer}button:hover{background:#4f46e5}</style></head><body><div class="calc"><input id="disp" readonly value="0"><div class="grid"><button onclick="clr()">C</button><button onclick="add('(')">(</button><button onclick="add(')')">)</button><button onclick="add('/')">÷</button><button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button onclick="add('*')">×</button><button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button onclick="add('-')">-</button><button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button onclick="add('+')">+</button><button onclick="add('0')" style="grid-column:span 2">0</button><button onclick="add('.')">.</button><button style="background:#10b981;color:#022c22" onclick="res()">=</button></div></div><script>const d=document.getElementById('disp');function add(v){d.value=d.value==='0'?v:d.value+v}function clr(){d.value='0'}function res(){try{d.value=eval(d.value)}catch{d.value='Error'}}<\/script></body></html>`
+            },
+            {
+                title: '3. محلل البيانات المالية والميزانية (Python)',
+                techs: ['Python', 'Data Analysis'],
+                level: 'مبتدئ - متوسط',
+                mode: 'python',
+                description: 'سكربت Python يحلل المصروفات الشهرية، يحسب نسبة الادخار، ويعرض تقريراً مالياً مفصلاً.',
+                code: `# محلل الميزانية الشخصية - Python
+income = 2000
+expenses = [
+    {"category": "السكن", "amount": 600},
+    {"category": "الطعام", "amount": 400},
+    {"category": "التعليم والدورات", "amount": 250},
+    {"category": "المواصلات", "amount": 150}
+]
+total_spent = sum(e["amount"] for e in expenses)
+savings = income - total_spent
+print(f"الدخل الشهري: {income}$ | المصاريف: {total_spent}$")
+print(f"صافي الادخار: {savings}$ ({(savings/income)*100:.1f}%)")`
+            },
+            {
+                title: '4. نظام استعلامات مبيعات التجارة الإلكترونية (SQL)',
+                techs: ['SQL', 'RDBMS'],
+                level: 'متوسط',
+                mode: 'sql',
+                description: 'استعلامات SQL متكاملة لتحليل مبيعات المنتجات وتحديد الأصناف الأكثر ربحية.',
+                code: `-- استعلام تحليل مبيعات التجارة الإلكترونية
+SELECT 
+    category AS "التصنيف",
+    COUNT(order_id) AS "عدد الطلبات",
+    SUM(revenue) AS "إجمالي الإيرادات ($)"
+FROM EcommerceSales
+GROUP BY category
+ORDER BY "إجمالي الإيرادات ($)" DESC;`
+            },
+            {
+                title: '5. خوارزمية فرز وبحث الطلاب (C++)',
+                techs: ['C++', 'STL Algorithms'],
+                level: 'متقدم',
+                mode: 'cpp',
+                description: 'برنامج C++ يستخدم خوارزمية sort من مكتبة STL لترتيب درجات الطلاب تنازلياً.',
+                code: `#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    vector<int> grades = {78, 95, 84, 99, 67};
+    sort(grades.rbegin(), grades.rend());
+    cout << "الدرجات مرتبة من الأعلى للأدنى: ";
+    for (int g : grades) cout << g << " ";
+    return 0;
+}`
+            },
+            {
+                title: '6. واجهة برمجة تطبيقات إدارة المهام (PHP JSON API)',
+                techs: ['PHP 8', 'REST API'],
+                level: 'متوسط',
+                mode: 'php',
+                description: 'نقطة نهاية API بلغة PHP تعيد بيانات المشاريع بصيغة JSON منظمة.',
+                code: `<?php
+header('Content-Type: application/json; charset=utf-8');
+$projects = [
+    ["id" => 1, "title" => "منصة التعليم", "status" => "مكتمل"],
+    ["id" => 2, "title" => "تطبيق المتجر", "status" => "قيد التطوير"]
+];
+echo json_encode(["success" => true, "data" => $projects], JSON_UNESCAPED_UNICODE);
+?>`
+            }
+        ];
+
+        // -------------------------------------------------------------------
+        // 6. إدارة حالة التطبيق والتخزين المحلي (State & LocalStorage)
+        // -------------------------------------------------------------------
+        const DEFAULT_STATE = {
+            currentPage: 'home',
+            currentLang: 'htmlcss',
+            editorMode: 'web',
+            currentChallengeId: 'ch1',
+            completedLessons: [],
+            completedTrackSteps: [],
+            completedChallenges: [],
+            bestQuizScore: null,
+            xp: 0,
+            profile: {
+                name: 'همام حيدر',
+                uni: 'جامعة وارث الأنبياء - كلية علوم الحاسوب وتكنولوجيا المعلومات',
+                major: 'علوم الحاسوب وتكنولوجيا المعلومات',
+                email: 'humam.haider@uowa.edu.iq',
+                bio: 'طالب في جامعة وارث الأنبياء - كلية علوم الحاسوب وتكنولوجيا المعلومات، شغوف بتطوير تطبيقات الويب المتكاملة، تحليل البيانات، وبناء الحلول البرمجية الحديثة.',
+                certId: 'CP-AR-2026-9941'
+            }
+        };
+
+        let appState = JSON.parse(localStorage.getItem('codepro_ar_pro_v2')) || DEFAULT_STATE;
+        if (appState.profile && appState.profile.name === 'أحمد المنصور') {
+            appState.profile = { ...DEFAULT_STATE.profile };
+            localStorage.setItem('codepro_ar_pro_v2', JSON.stringify(appState));
+        }
+
+        function saveState() {
+            localStorage.setItem('codepro_ar_pro_v2', JSON.stringify(appState));
+            updateAllUIStats();
+        }
+
+        function addXP(points) {
+            appState.xp += points;
+            saveState();
+        }
+
+        // -------------------------------------------------------------------
+        // 7. نظام التنقل السلس بين الصفحات الثماني
+        // -------------------------------------------------------------------
+        function navigateTo(pageId) {
+            appState.currentPage = pageId;
+            saveState();
+
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-btn px-2.5 py-2 rounded-xl text-xs xl:text-sm font-bold transition-all flex items-center gap-1.5 whitespace-nowrap bg-indigo-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'nav-btn px-2.5 py-2 rounded-xl text-xs xl:text-sm font-bold transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'mobile-nav-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 bg-indigo-600 text-white';
+                } else {
+                    btn.className = 'mobile-nav-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900';
+                }
+            });
+
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'success' ? 'bg-emerald-600' : (type === 'error' ? 'bg-rose-600' : 'bg-indigo-600');
+            toast.className = `${bg} text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all transform translate-y-2 opacity-0`;
+            toast.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        // -------------------------------------------------------------------
+        // 8. تهيئة وعرض المسارات التعليمية (Tracks)
+        // -------------------------------------------------------------------
+        function renderTracks() {
+            const container = document.getElementById('tracks-container');
+            container.innerHTML = TRACKS_DATA.map(track => {
+                const completedCount = track.steps.filter(s => appState.completedTrackSteps.includes(s.id)).length;
+                const pct = Math.round((completedCount / track.steps.length) * 100);
+
+                return `
+                    <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
+                                        <i data-lucide="${track.icon}" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-heading font-extrabold text-lg">${track.title}</h3>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${track.level} • المدة المقترحة: ${track.duration}</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold">${pct}%</span>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${track.description}</p>
+
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-indigo-600 transition-all duration-300" style="width: ${pct}%"></div>
+                            </div>
+
+                            <div class="space-y-2 pt-2">
+                                ${track.steps.map((step, idx) => {
+                                    const isDone = appState.completedTrackSteps.includes(step.id);
+                                    return `
+                                        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                                            <div class="flex items-center gap-2.5 cursor-pointer" onclick="toggleTrackStep('${step.id}')">
+                                                <div class="w-5 h-5 rounded-md flex items-center justify-center border ${isDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-400'}">
+                                                    ${isDone ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                                                </div>
+                                                <span class="text-xs sm:text-sm font-semibold ${isDone ? 'line-through text-slate-400' : ''}">${idx + 1}. ${step.title}</span>
+                                            </div>
+                                            <button onclick="openLanguageLesson('${step.langLink}')" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">ادرس الآن ←</button>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleTrackStep(stepId) {
+            const idx = appState.completedTrackSteps.indexOf(stepId);
+            if (idx === -1) {
+                appState.completedTrackSteps.push(stepId);
+                addXP(25);
+                showToast('أحسنت! أتممت خطوة في المسار وحصلت على +25 XP');
+            } else {
+                appState.completedTrackSteps.splice(idx, 1);
+                appState.xp = Math.max(0, appState.xp - 25);
+                saveState();
+            }
+            renderTracks();
+        }
+
+        // -------------------------------------------------------------------
+        // 9. اللغات السبع والدروس التفاعلية (7 Languages)
+        // -------------------------------------------------------------------
+        function renderHomeLangCards() {
+            const container = document.getElementById('home-lang-cards');
+            container.innerHTML = Object.values(LANGUAGES_DATA).map(lang => {
+                const isDone = appState.completedLessons.includes(lang.id);
+                return `
+                    <div onclick="openLanguageLesson('${lang.id}')" class="cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-indigo-500 hover:-translate-y-1 transition-all shadow-sm flex flex-col justify-between gap-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+                                <i data-lucide="${lang.icon}" class="w-5 h-5"></i>
+                            </div>
+                            ${isDone ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>' : ''}
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-sm">${lang.name}</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${lang.tagline}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openLanguageLesson(langId) {
+            appState.currentLang = langId;
+            saveState();
+            navigateTo('languages');
+            renderLanguageTabs();
+            renderLessonContent(langId);
+        }
+
+        function renderLanguageTabs() {
+            const tabs = document.getElementById('language-tabs');
+            tabs.innerHTML = Object.values(LANGUAGES_DATA).map(lang => {
+                const active = lang.id === appState.currentLang;
+                const isDone = appState.completedLessons.includes(lang.id);
+                return `
+                    <button onclick="selectLanguageTab('${lang.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 border ${
+                        active ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-500'
+                    }">
+                        <i data-lucide="${lang.icon}" class="w-4 h-4"></i>
+                        <span>${lang.name}</span>
+                        ${isDone ? '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>' : ''}
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function selectLanguageTab(langId) {
+            appState.currentLang = langId;
+            saveState();
+            renderLanguageTabs();
+            renderLessonContent(langId);
+        }
+
+        function renderLessonContent(langId) {
+            const lang = LANGUAGES_DATA[langId];
+            const container = document.getElementById('lesson-content-container');
+            const isDone = appState.completedLessons.includes(langId);
+
+            const btn = document.getElementById('mark-lesson-complete-btn');
+            if (isDone) {
+                btn.className = 'px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 text-sm font-bold flex items-center gap-2 w-fit';
+                btn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>تم إكمال هذا الدرس ✓</span>';
+            } else {
+                btn.className = 'px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold flex items-center gap-2 shadow-sm w-fit';
+                btn.innerHTML = '<i data-lucide="circle" class="w-4 h-4"></i><span>تحديد الدرس كمكتمل (+50 XP)</span>';
+            }
+
+            container.innerHTML = `
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+                    <div class="space-y-2">
+                        <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold">${lang.tagline}</span>
+                        <h2 class="font-heading text-2xl font-black">شرح ومفاهيم لغة ${lang.name}</h2>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">${lang.description}</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${lang.concepts.map((c, i) => `
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-1">
+                                <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">0${i + 1}. ${c.title}</div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${c.desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg">
+                    <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">مثال تطبيقي واقعي</span>
+                            <h3 class="font-heading text-lg font-extrabold mt-0.5">${lang.exampleTitle}</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="copyLessonCode('${lang.id}')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5">
+                                <i data-lucide="copy" class="w-4 h-4"></i> نسخ الكود
+                            </button>
+                            <button onclick="tryLessonInEditor('${lang.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md">
+                                <i data-lucide="play" class="w-4 h-4"></i> جرب في المحرر
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <div class="lg:col-span-7 bg-slate-950 p-5 overflow-x-auto border-b lg:border-b-0 lg:border-l border-slate-800">
+                            <pre class="code-block text-xs sm:text-sm text-slate-200 leading-relaxed"><code>${escapeHTML(lang.rawCode)}</code></pre>
+                        </div>
+                        <div class="lg:col-span-5 p-6 space-y-5 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <h4 class="font-bold text-sm text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                                    <i data-lucide="list-checks" class="w-4 h-4"></i> شرح السطور البرمجية:
+                                </h4>
+                                ${lang.lineExplanations.map(item => `
+                                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+                                        <code class="block text-xs font-mono text-cyan-600 dark:text-cyan-400 dir-ltr text-left">${escapeHTML(item.line)}</code>
+                                        <p class="text-xs text-slate-600 dark:text-slate-300">${item.text}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="space-y-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+                                <h4 class="font-bold text-sm text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                                    <i data-lucide="terminal-square" class="w-4 h-4"></i> مخرجات التنفيذ المتوقعة:
+                                </h4>
+                                <pre class="p-3.5 rounded-xl bg-slate-950 text-emerald-400 text-xs font-mono whitespace-pre-wrap border border-slate-800">${escapeHTML(lang.outputPreview)}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function toggleCurrentLessonComplete() {
+            const id = appState.currentLang;
+            const idx = appState.completedLessons.indexOf(id);
+            if (idx === -1) {
+                appState.completedLessons.push(id);
+                addXP(50);
+                showToast(`ممتاز! أتممت درس ${LANGUAGES_DATA[id].name} وحصلت على +50 XP`);
+            } else {
+                appState.completedLessons.splice(idx, 1);
+                appState.xp = Math.max(0, appState.xp - 50);
+                saveState();
+            }
+            renderLanguageTabs();
+            renderLessonContent(id);
+            renderHomeLangCards();
+        }
+
+        function copyLessonCode(langId) {
+            copyTextFallback(LANGUAGES_DATA[langId].rawCode);
+            showToast('تم نسخ الكود البرمجي بنجاح!');
+        }
+
+        function tryLessonInEditor(langId) {
+            const lang = LANGUAGES_DATA[langId];
+            navigateTo('playground');
+            switchEditorMode(lang.editorMode, lang.rawCode);
+            showToast(`تم نقل كود ${lang.name} إلى المحرر الحي!`);
+        }
+
+        // -------------------------------------------------------------------
+        // 10. محرر الأكواد المباشر ومحاكي اللغات الست (Playground)
+        // -------------------------------------------------------------------
+        function switchEditorMode(mode, customCode = null) {
+            appState.editorMode = mode;
+            ['web', 'python', 'cpp', 'sql', 'java', 'php'].forEach(m => {
+                const btn = document.getElementById(`mode-btn-${m}`);
+                if (m === mode) {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition-all';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+                }
+            });
+
+            const ta = document.getElementById('code-editor-textarea');
+            const iframe = document.getElementById('live-preview-frame');
+            const consoleBox = document.getElementById('console-output-box');
+            const fname = document.getElementById('editor-filename');
+            const outTitle = document.getElementById('output-panel-title');
+
+            if (mode === 'web') {
+                fname.innerText = 'index.html (Live HTML/CSS/JS)';
+                outTitle.innerText = 'نافذة المعاينة الحية (Live DOM)';
+                iframe.classList.remove('hidden');
+                consoleBox.classList.add('hidden');
+                ta.value = customCode || LANGUAGES_DATA.htmlcss.rawCode;
+            } else {
+                iframe.classList.add('hidden');
+                consoleBox.classList.remove('hidden');
+                outTitle.innerText = `مخرجات الطرفية (${mode.toUpperCase()} Simulator)`;
+                const extMap = { python: 'main.py', cpp: 'main.cpp', sql: 'query.sql', java: 'Main.java', php: 'index.php' };
+                fname.innerText = extMap[mode];
+                ta.value = customCode || LANGUAGES_DATA[mode].rawCode;
+            }
+            runCode();
+        }
+
+        function loadPresetExample() {
+            const mode = appState.editorMode;
+            if (mode === 'web') {
+                const cur = document.getElementById('code-editor-textarea').value;
+                document.getElementById('code-editor-textarea').value = cur.includes('plan-card') ? LANGUAGES_DATA.javascript.rawCode : LANGUAGES_DATA.htmlcss.rawCode;
+            } else {
+                document.getElementById('code-editor-textarea').value = LANGUAGES_DATA[mode].rawCode;
+            }
+            runCode();
+            showToast('تم تحميل المثال الجاهز في المحرر.');
+        }
+
+        function copyEditorCode() {
+            copyTextFallback(document.getElementById('code-editor-textarea').value);
+            showToast('تم نسخ الكود إلى الحافظة!');
+        }
+
+        function runCode() {
+            const mode = appState.editorMode;
+            const code = document.getElementById('code-editor-textarea').value;
+
+            if (mode === 'web') {
+                document.getElementById('live-preview-frame').srcdoc = code;
+            } else {
+                const box = document.getElementById('console-output-box');
+                box.innerText = '⏳ جاري الترجمة والتنفيذ...\n';
+                setTimeout(() => {
+                    let out = '';
+                    if (mode === 'python') {
+                        if (code.includes('branches')) out = LANGUAGES_DATA.python.outputPreview;
+                        else if (code.includes('الميزانية')) out = `الدخل الشهري: 2000$ | المصاريف: 1400$\nصافي الادخار: 600$ (30.0%)`;
+                        else {
+                            const prints = [...code.matchAll(/print\((?:f?["'])(.*?)(?:["'])\)/g)];
+                            out = prints.length ? prints.map(m => m[1]).join('\n') : '✓ تم تنفيذ كود Python بنجاح (Exit Code 0).';
+                        }
+                    } else if (mode === 'cpp') {
+                        if (code.includes('Employee')) out = LANGUAGES_DATA.cpp.outputPreview;
+                        else if (code.includes('grades')) out = 'الدرجات مرتبة من الأعلى للأدنى: 99 95 84 78 67';
+                        else {
+                            const couts = [...code.matchAll(/cout\s*<<\s*"([^"]+)"/g)];
+                            out = couts.length ? couts.map(m => m[1]).join('\n') : '✓ تم بناء وتشغيل برنامج C++ بنجاح.';
+                        }
+                    } else if (mode === 'sql') {
+                        out = code.includes('EcommerceSales')
+                            ? `| التصنيف         | عدد الطلبات | إجمالي الإيرادات ($) |\n|-----------------|-------------|----------------------|\n| الإلكترونيات    | 120         | 24,500.00            |\n| البرمجيات       | 85          | 9,800.00             |`
+                            : LANGUAGES_DATA.sql.outputPreview;
+                    } else if (mode === 'java') {
+                        out = code.includes('PaymentProcessor') ? LANGUAGES_DATA.java.outputPreview : '✓ تم ترجمة وتشغيل Java Class بنجاح (JVM Exit 0).';
+                    } else if (mode === 'php') {
+                        out = code.includes('json_encode')
+                            ? `{\n  "success": true,\n  "data": [\n    {"id": 1, "title": "منصة التعليم", "status": "مكتمل"},\n    {"id": 2, "title": "تطبيق المتجر", "status": "قيد التطوير"}\n  ]\n}`
+                            : LANGUAGES_DATA.php.outputPreview;
+                    }
+                    box.innerText = `> Executing ${mode.toUpperCase()} runtime...\n\n${out}\n\n[Done in 0.03s]`;
+                }, 220);
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // 11. صفحة التحديات البرمجية الستة والفحص الآلي (Challenges)
+        // -------------------------------------------------------------------
+        function renderChallengesList() {
+            const list = document.getElementById('challenges-list');
+            list.innerHTML = CHALLENGES_DATA.map(ch => {
+                const isSolved = appState.completedChallenges.includes(ch.id);
+                const isSelected = appState.currentChallengeId === ch.id;
+                const diffColor = ch.difficulty === 'مبتدئ' ? 'text-emerald-500 bg-emerald-500/10' : (ch.difficulty === 'متوسط' ? 'text-amber-500 bg-amber-500/10' : 'text-rose-500 bg-rose-500/10');
+
+                return `
+                    <div onclick="selectChallenge('${ch.id}')" class="cursor-pointer p-4 rounded-2xl border transition-all ${
+                        isSelected ? 'bg-indigo-600/10 border-indigo-500 shadow-sm' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                    }">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${diffColor}">${ch.difficulty} • ${ch.lang}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold text-amber-500">+${ch.xp} XP</span>
+                                ${isSolved ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>' : ''}
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-sm">${ch.title}</h3>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function selectChallenge(chId) {
+            appState.currentChallengeId = chId;
+            renderChallengesList();
+            renderChallengeWorkspace();
+        }
+
+        function renderChallengeWorkspace() {
+            const ch = CHALLENGES_DATA.find(c => c.id === appState.currentChallengeId) || CHALLENGES_DATA[0];
+            const isSolved = appState.completedChallenges.includes(ch.id);
+            const ws = document.getElementById('challenge-workspace');
+
+            ws.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-500">${ch.lang} • مستوى ${ch.difficulty}</span>
+                        <h2 class="font-heading text-xl font-black mt-0.5">${ch.title}</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-xl bg-amber-500/15 text-amber-500 text-xs font-black">المكافأة: +${ch.xp} XP</span>
+                </div>
+
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ch.description}</p>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                    <strong>💡 تلميح مساعد:</strong> ${ch.hint}
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-500">اكتب حلك البرمجي هنا:</label>
+                    <textarea id="challenge-code-input" spellcheck="false" class="code-block w-full h-48 p-4 rounded-2xl bg-slate-950 text-slate-100 text-sm border border-slate-800 focus:border-indigo-500 focus:outline-none">${ch.starterCode}</textarea>
+                </div>
+
+                <div id="challenge-result-banner" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <span class="text-xs font-bold ${isSolved ? 'text-emerald-500' : 'text-slate-400'}">
+                        ${isSolved ? '✓ تم اجتياز هذا التحدي مسبقاً' : 'لم يتم الاجتياز بعد'}
+                    </span>
+                    <button onclick="evaluateChallenge('${ch.id}')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-600/20 flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        <span>اختبار الحل آلياً</span>
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function evaluateChallenge(chId) {
+            const ch = CHALLENGES_DATA.find(c => c.id === chId);
+            const userCode = document.getElementById('challenge-code-input').value;
+            const banner = document.getElementById('challenge-result-banner');
+            const passed = ch.validate(userCode);
+
+            banner.classList.remove('hidden');
+            if (passed) {
+                banner.className = 'p-4 rounded-2xl text-sm font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
+                banner.innerHTML = `🎉 إجابة صحيحة ومطابقة لجميع الاختبارات!`;
+                if (!appState.completedChallenges.includes(ch.id)) {
+                    appState.completedChallenges.push(ch.id);
+                    addXP(ch.xp);
+                    showToast(`مبروك! اجتزت "${ch.title}" وحصلت على +${ch.xp} XP`);
+                    renderChallengesList();
+                }
+            } else {
+                banner.className = 'p-4 rounded-2xl text-sm font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30';
+                banner.innerHTML = `✕ الحل غير مكتمل أو الناتج غير مطابق للمطلوب. راجع التلميح وحاول مجدداً!`;
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // 12. نظام الاختبارات التفاعلية (15 سؤالاً)
+        // -------------------------------------------------------------------
+        let activeQuestions = [...QUIZ_BANK];
+        let qIdx = 0;
+        let qPoints = 0;
+        let qAnswered = false;
+
+        function startQuizCategory(group) {
+            document.querySelectorAll('.quiz-cat-btn').forEach(btn => {
+                btn.className = 'quiz-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800';
+            });
+            event.target.className = 'quiz-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white';
+
+            activeQuestions = group === 'ALL' ? [...QUIZ_BANK] : QUIZ_BANK.filter(q => q.group === group);
+            resetQuiz();
+        }
+
+        function renderQuizQuestion() {
+            const q = activeQuestions[qIdx];
+            qAnswered = false;
+
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result-card').classList.add('hidden');
+            document.getElementById('quiz-feedback-box').classList.add('hidden');
+            document.getElementById('quiz-next-btn').disabled = true;
+
+            document.getElementById('quiz-question-counter').innerText = `السؤال ${qIdx + 1} من ${activeQuestions.length}`;
+            document.getElementById('quiz-category-badge').innerText = q.category;
+            document.getElementById('quiz-progress-bar').style.width = `${((qIdx + 1) / activeQuestions.length) * 100}%`;
+            document.getElementById('quiz-question-text').innerText = q.question;
+
+            const codeEl = document.getElementById('quiz-code-snippet');
+            if (q.code) {
+                codeEl.classList.remove('hidden');
+                codeEl.innerText = q.code;
+            } else {
+                codeEl.classList.add('hidden');
+            }
+
+            const opts = document.getElementById('quiz-options-list');
+            opts.innerHTML = q.options.map((opt, i) => `
+                <button onclick="selectQuizOption(${i})" id="q-opt-${i}" class="w-full text-right p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-500 bg-slate-50 dark:bg-slate-950/60 font-semibold text-sm transition-all flex items-center justify-between">
+                    <span>${escapeHTML(opt)}</span>
+                    <span class="w-6 h-6 rounded-full border border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs">${i + 1}</span>
+                </button>
+            `).join('');
+
+            document.getElementById('quiz-next-btn').querySelector('span').innerText = qIdx === activeQuestions.length - 1 ? 'عرض النتيجة النهائية' : 'السؤال التالي';
+        }
+
+        function selectQuizOption(sel) {
+            if (qAnswered) return;
+            qAnswered = true;
+            const q = activeQuestions[qIdx];
+            const ok = sel === q.correct;
+            if (ok) qPoints++;
+
+            q.options.forEach((_, i) => {
+                const btn = document.getElementById(`q-opt-${i}`);
+                btn.disabled = true;
+                if (i === q.correct) {
+                    btn.className = 'w-full text-right p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold text-sm flex items-center justify-between';
+                } else if (i === sel && !ok) {
+                    btn.className = 'w-full text-right p-4 rounded-2xl border-2 border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-300 font-bold text-sm flex items-center justify-between';
+                }
+            });
+
+            const fb = document.getElementById('quiz-feedback-box');
+            fb.classList.remove('hidden');
+            fb.className = ok
+                ? 'p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 text-sm'
+                : 'p-4 rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-200 text-sm';
+            fb.innerHTML = ok ? `<strong>✓ أحسنت!</strong> ${q.explanation}` : `<strong>✕ إجابة خاطئة.</strong> ${q.explanation}`;
+            document.getElementById('quiz-next-btn').disabled = false;
+        }
+
+        function nextQuizQuestion() {
+            if (qIdx < activeQuestions.length - 1) {
+                qIdx++;
+                renderQuizQuestion();
+            } else {
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('quiz-result-card').classList.remove('hidden');
+                const pct = Math.round((qPoints / activeQuestions.length) * 100);
+                if (appState.bestQuizScore === null || pct > appState.bestQuizScore) {
+                    appState.bestQuizScore = pct;
+                }
+                addXP(qPoints * 10);
+                document.getElementById('final-quiz-score').innerText = `${qPoints} / ${activeQuestions.length} (${pct}%)`;
+                document.getElementById('final-quiz-message').innerText = `حصلت على +${qPoints * 10} نقطة XP إضافية!`;
+                lucide.createIcons();
+            }
+        }
+
+        function resetQuiz() {
+            qIdx = 0;
+            qPoints = 0;
+            renderQuizQuestion();
+        }
+
+        // -------------------------------------------------------------------
+        // 13. عرض المشاريع العملية الستة (6 Projects)
+        // -------------------------------------------------------------------
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = PROJECTS_DATA.map((p, idx) => `
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold">${p.level}</span>
+                            <div class="flex flex-wrap gap-1">
+                                ${p.techs.map(t => `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                        <h3 class="font-heading text-lg font-extrabold">${p.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p.description}</p>
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="openProjectInEditor(${idx})" class="flex-grow py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+                            <i data-lucide="play" class="w-3.5 h-3.5"></i> تشغيل في المحرر
+                        </button>
+                        <button onclick="copyProjectCode(${idx})" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold" title="نسخ كود المشروع">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openProjectInEditor(idx) {
+            const p = PROJECTS_DATA[idx];
+            navigateTo('playground');
+            switchEditorMode(p.mode, p.code);
+            showToast(`تم تحميل مشروع "${p.title}" في المحرر!`);
+        }
+
+        function copyProjectCode(idx) {
+            copyTextFallback(PROJECTS_DATA[idx].code);
+            showToast('تم نسخ كود المشروع الكامل!');
+        }
+
+        // -------------------------------------------------------------------
+        // 14. تحديث بيانات الطالب والشهادة والإحصائيات الشاملة
+        // -------------------------------------------------------------------
+        function loadProfileInputs() {
+            const p = appState.profile;
+            document.getElementById('input-student-name').value = p.name;
+            document.getElementById('input-student-uni').value = p.uni;
+            document.getElementById('input-student-major').value = p.major;
+            document.getElementById('input-student-email').value = p.email;
+            document.getElementById('input-student-bio').value = p.bio;
+        }
+
+        function saveStudentProfile() {
+            appState.profile.name = document.getElementById('input-student-name').value.trim() || 'طالب مبرمج';
+            appState.profile.uni = document.getElementById('input-student-uni').value.trim() || 'جامعة التكنولوجيا';
+            appState.profile.major = document.getElementById('input-student-major').value.trim() || 'علوم الحاسوب';
+            appState.profile.email = document.getElementById('input-student-email').value.trim();
+            appState.profile.bio = document.getElementById('input-student-bio').value.trim();
+            saveState();
+            showToast('تم تحديث بيانات الطالب والشهادة الرسمية بنجاح!');
+        }
+
+        function updateAllUIStats() {
+            // حساب نسبة الإنجاز الشاملة: 35% دروس (7) + 30% تحديات (6) + 20% خطوات مسارات (13) + 15% اختبار
+            const lPct = (appState.completedLessons.length / 7) * 35;
+            const cPct = (appState.completedChallenges.length / 6) * 30;
+            const tPct = (Math.min(appState.completedTrackSteps.length, 13) / 13) * 20;
+            const qPct = appState.bestQuizScore !== null ? (appState.bestQuizScore / 100) * 15 : 0;
+            const totalPct = Math.min(100, Math.round(lPct + cPct + tPct + qPct));
+
+            const badgesCount = appState.completedLessons.length + appState.completedChallenges.length + (appState.bestQuizScore >= 70 ? 1 : 0);
+
+            // الشريط العلوي
+            document.getElementById('nav-xp-text').innerText = appState.xp;
+            document.getElementById('nav-progress-text').innerText = `${totalPct}%`;
+
+            // الرئيسية
+            const p = appState.profile;
+            document.getElementById('home-student-name').innerText = p.name;
+            document.getElementById('home-student-major').innerText = p.uni;
+            document.getElementById('home-avatar').innerText = p.name.startsWith('ه') ? 'هـ' : p.name.charAt(0);
+            document.getElementById('home-progress-percent').innerText = `${totalPct}%`;
+            document.getElementById('home-progress-bar').style.width = `${totalPct}%`;
+            document.getElementById('stat-xp').innerText = appState.xp;
+            document.getElementById('stat-lessons').innerText = `${appState.completedLessons.length}/7`;
+            document.getElementById('stat-challenges').innerText = `${appState.completedChallenges.length}/6`;
+            document.getElementById('stat-badges').innerText = badgesCount;
+
+            // الشهادة والملف التعريفي
+            document.getElementById('cert-student-name').innerText = p.name;
+            document.getElementById('cert-student-uni').innerText = p.uni;
+            document.getElementById('cert-student-bio').innerText = p.bio;
+            document.getElementById('cert-id').innerText = p.certId;
+            document.getElementById('cert-progress').innerText = `${totalPct}%`;
+            document.getElementById('cert-xp').innerText = `${appState.xp} XP`;
+            document.getElementById('cert-quiz').innerText = appState.bestQuizScore !== null ? `${appState.bestQuizScore}%` : '0%';
+
+            let rank = 'مبتدئ طموح';
+            if (totalPct >= 80) rank = 'مهندس برمجيات متكامل';
+            else if (totalPct >= 45) rank = 'مطور برمجيات متقدم';
+            else if (totalPct >= 15) rank = 'متدرب نشط';
+            document.getElementById('cert-rank').innerText = rank;
+
+            const badgesList = document.getElementById('cert-badges-list');
+            const items = [
+                ...appState.completedLessons.map(id => `إتقان ${LANGUAGES_DATA[id].name}`),
+                ...appState.completedChallenges.map(id => CHALLENGES_DATA.find(c => c.id === id)?.title)
+            ].filter(Boolean);
+
+            badgesList.innerHTML = items.length
+                ? items.map(b => `<span class="px-3 py-1 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-xs font-bold">✓ ${b}</span>`).join('')
+                : '<span class="text-xs text-slate-400">أكمل الدروس والتحديات لإظهار المهارات المنجزة هنا تلقائياً...</span>';
+        }
+
+        // -------------------------------------------------------------------
+        // 15. التهيئة عند تحميل الصفحة
+        // -------------------------------------------------------------------
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('codepro_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('codepro_theme') === 'light') {
+                document.documentElement.classList.remove('dark');
+            }
+            document.getElementById('cert-date').innerText = new Date().toLocaleDateString('ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            renderHomeLangCards();
+            renderTracks();
+            renderLanguageTabs();
+            renderLessonContent(appState.currentLang);
+            switchEditorMode(appState.editorMode);
+            renderChallengesList();
+            renderChallengeWorkspace();
+            renderQuizQuestion();
+            renderProjects();
+            loadProfileInputs();
+            updateAllUIStats();
+            navigateTo(appState.currentPage || 'home');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
